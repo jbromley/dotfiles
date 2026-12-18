@@ -40,10 +40,10 @@ fi
 p() {
     case $# in
         0)
-             popd || exit
+            popd || return
             ;;
         1)
-            pushd "$1" || exit
+            pushd "$1" || return
             ;;
         *)
             print -u2 "p [DIR]"
