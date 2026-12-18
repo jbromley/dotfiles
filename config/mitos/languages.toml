@@ -1,0 +1,131 @@
+# Arduino
+[language-server.arduino-language-server]
+command = "arduino-language-server"
+args = ["-log", "-logpath", "/tmp"]
+
+[[language]]
+name = "arduino"
+scope = "source.arduino"
+injection-regex = "arduino"
+file-types = ["ino"]
+roots = ["sketch.yaml"]
+comment-tokens = "//"
+block-comment-tokens = {start = "/*", end = "*/"}
+indent = {tab-width = 2, unit = "  "}
+formatter = {command = "clang-format" , args = ["--style=llvm", "%{buffer_name}"]}
+language-servers = ["arduino-language-server"]
+
+[[grammar]]
+name = "arduino"
+source = {git = "https://github.com/tree-sitter-grammars/tree-sitter-arduino", rev = "2f0c1223c50aa4b754136db544204c6fc99ffc77"}
+
+# C++
+[[language]]
+name = "cpp"
+file-types = ["cc", "hh", "c++", "cpp", "hpp", "h", "ipp", "tpp", "cxx", "hxx", "ixx", "txx", "C", "H", "cu", "cuh", "cppm", "h++", "ii", "inl", { glob = ".hpp.in" }, { glob = ".h.in" }]
+comment-token = ["//", "///", "//!"]
+block-comment-tokens = [{start = "/*", end = "*/"}, {start = "/**", end = "*/"}, {start = "/*!", end = "*/"}]
+auto-format = false
+formatter = {command = "clang-format", args=["--style=file"]}
+
+# Elixir
+# Use `expert` for LSP. It is now the official Elixir LSP.
+# Use `mix format` for code formatting.
+[[language]]
+name = "elixir"
+language-servers = [ "expert" ]
+formatter = {command = "mix", args = ["format"]}
+text-width = 100
+rulers = [100]
+
+[language-server.elixir-ls.config]
+config = {elixirLS.dialyzerEnabled = true}
+
+# Python
+[[language]]
+name = "python"
+language-servers = ["pylsp", "ruff"]
+formatter = { command = "ruff", args = ["format", "-"] }
+auto-format = false
+rulers = [120]
+
+# Pylsp config
+[language-server.pylsp.config]
+pylsp.plugins.black.enabled = true
+pylsp.plugins.black.line_length = 96
+pylsp.plugins.pycodestyle.enabled = true
+pylsp.plugins.pycodestyle.maxLineLength = 96
+pylsp.plugins.flake8.enabled = false
+pylsp.plugins.flake8.maxLineLength = 96
+
+# Racket
+[[language]]
+name = "racket"
+formatter = {command = "raco", args = ["fmt"]}
+auto-format = false
+
+# Bash
+[[language]]
+name = "bash"
+indent = {tab-width = 4, unit = "    "}
+formatter = {command = "shfmt", args = ["-i", "4", "-"]}
+file-types = [ { glob = "**/cdist/**" }]
+
+# Haskell
+[[language]]
+name = "haskell"
+auto-format = true
+formatter = {command = "hindent", args = ["--line-length", "100"]}
+
+[[grammar]]
+name = "cabal"
+source = { git = "https://github.com/thomasvergne/tree-sitter-cabal", rev = "1762ded13e5351c0bc662a2273d523b80d314b4e" }
+
+# Markdown
+[[language]]
+name = "markdown"
+formatter = {command = "dprint", args = ["fmt", "--stdin", "md"]}
+auto-format = false
+rulers = [80]
+
+# XML
+[language-server.lemminx]
+command = "lemminx"
+
+[[language]]
+name = "xml"
+language-servers = ["lemminx"]
+formatter = {command = "xmllint", args = ["--format", "-"]}
+auto-format = false
+file-types = ["xml", "mobileconfig", "plist", "xib", "storyboard", "svg", "xsd", "gml", "xaml", "gir", "xacro"]
+
+# YAML
+[[language]]
+name = "yaml"
+file-types = ["yml", "yaml", "rviz"]
+formatter = {command = "dprint", args = ["fmt", "--stdin", "yaml"]}
+auto-format = false
+
+# JSON
+[language-server]
+vscode-json-languageserver = { command = "vscode-json-languageserver", args = ["--stdio"], config = { provideFormatter = true, json = { validate = { enable = true } } } }
+
+[[language]]
+name = "json"
+language-servers = [ "vscode-json-languageserver" ]
+
+[[language]]
+name = "sql"
+language-servers = [ "pgtools" ]
+auto-format = true
+roots = [ "postgrestools.jsonc", ".git" ]
+file-types = [ "sql" ]
+
+[language.indent]
+tab-width = 2
+unit = "  "
+
+[language-server.pgtools]
+command = "postgrestools"
+args = [ "lsp-proxy" ]
+timeout = 10
