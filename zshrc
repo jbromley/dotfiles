@@ -92,3 +92,5 @@ do
     fi
 done
 unset highlighting_script
+
+. "$HOME/.local/share/../bin/env"
