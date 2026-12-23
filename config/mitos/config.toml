@@ -1,6 +1,7 @@
 [theme]
 light = "modus_operandi"
 dark = "modus_vivendi"
+fallback = "modus_operandi"
 
 [editor]
 cursorline = true
